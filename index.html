@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>からだと、もっと仲良く。| LIFE REHAB STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --berry:    #6D2E46;
+  --berry-l:  #8B3A5A;
+  --rose:     #A26769;
+  --rose-l:   #C49A9B;
+  --cream:    #F5EFE6;
+  --cream-d:  #EDE4D8;
+  --sage:     #84B59F;
+  --sage-l:   #B8D4C8;
+  --sage-d:   #5A9480;
+  --warm:     #D4956A;
+  --dark:     #2C2118;
+  --mid:      #6B5B52;
+  --light:    #FAF6F1;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── NAV ───────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(245,239,230,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(109,46,70,0.12);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--berry);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.nav-logo span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+  font-weight: 300;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem;
+  color: var(--mid);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--berry); }
+.nav-cta {
+  background: var(--berry);
+  color: #fff !important;
+  padding: 10px 22px;
+  border-radius: 40px;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.1em;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--berry-l) !important; }
+
+/* ── HERO ──────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--rose);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--dark);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-title strong {
+  font-weight: 700;
+  color: var(--berry);
+  display: block;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--sage-d);
+}
+.hero-sub {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--mid);
+  margin-bottom: 40px;
+  max-width: 420px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary {
+  background: var(--berry);
+  color: #fff;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(109,46,70,0.25);
+}
+.btn-primary:hover {
+  background: var(--berry-l);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(109,46,70,0.35);
+}
+.btn-secondary {
+  border: 1.5px solid var(--berry);
+  color: var(--berry);
+  padding: 15px 32px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  transition: all 0.25s;
+}
+.btn-secondary:hover {
+  background: var(--berry);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.hero-right {
+  position: relative;
+  background: var(--cream-d);
+  overflow: hidden;
+}
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(132,181,159,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 70%, rgba(109,46,70,0.15) 0%, transparent 60%);
+}
+.hero-visual {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 1.2s 1s forwards;
+}
+.hero-circle {
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage-l) 0%, var(--cream) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--berry);
+  line-height: 1.8;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(109,46,70,0.15);
+}
+.hero-circle::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(132,181,159,0.4);
+}
+.hero-tags {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center; margin-top: 32px;
+}
+.hero-tag {
+  background: rgba(109,46,70,0.08);
+  color: var(--berry);
+  padding: 6px 16px;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 32px; left: 80px;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0;
+  animation: fadeIn 1s 1.5s forwards;
+}
+.hero-scroll span {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--mid);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 48px; height: 1px;
+  background: var(--rose-l);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--berry);
+  animation: scrollAnim 1.8s 1.5s infinite;
+}
+
+/* ── PAIN ──────────────────────────────────────── */
+#pain {
+  background: var(--berry);
+  padding: 96px 80px;
+  position: relative;
+  overflow: hidden;
+}
+#pain::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.pain-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  color: var(--rose-l);
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.pain-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 56px;
+  line-height: 1.7;
+}
+.pain-title strong { font-weight: 700; }
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 64px;
+}
+.pain-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+}
+.pain-card:hover {
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-4px);
+}
+.pain-icon {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+.pain-card p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.75;
+}
+.pain-card p strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+.pain-message {
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 32px 48px;
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.pain-message p {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  line-height: 2;
+  font-weight: 300;
+}
+.pain-message strong { font-weight: 700; color: var(--sage-l); }
+
+/* ── SOLUTION ──────────────────────────────────── */
+#solution {
+  padding: 96px 80px;
+  background: var(--light);
+}
+.section-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  color: var(--rose);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.6;
+  color: var(--dark);
+}
+.section-title strong { font-weight: 700; color: var(--berry); }
+.section-sub {
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--mid);
+  line-height: 1.9;
+  margin-bottom: 64px;
+  max-width: 600px;
+  margin-left: auto; margin-right: auto;
+}
+.solution-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 980px;
+  margin: 0 auto 64px;
+}
+.flow-item {
+  flex: 1;
+  text-align: center;
+  padding: 36px 24px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1.5px solid var(--cream-d);
+  position: relative;
+  transition: all 0.3s;
+}
+.flow-item:hover {
+  border-color: var(--sage);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+.flow-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--berry);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.flow-icon { font-size: 2rem; margin-bottom: 12px; }
+.flow-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.flow-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+.flow-arrow {
+  color: var(--rose-l);
+  font-size: 1.4rem;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+/* ── FEATURES ──────────────────────────────────── */
+#features {
+  background: var(--cream);
+  padding: 96px 80px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.feature-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  border: 1px solid rgba(109,46,70,0.08);
+  transition: all 0.3s;
+}
+.feature-card:hover {
+  box-shadow: 0 12px 40px rgba(109,46,70,0.1);
+  transform: translateY(-4px);
+}
+.feature-badge {
+  width: 52px; height: 52px; flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--sage-l);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.feature-card:nth-child(2) .feature-badge { background: rgba(109,46,70,0.12); }
+.feature-card:nth-child(3) .feature-badge { background: rgba(212,149,106,0.18); }
+.feature-card:nth-child(4) .feature-badge { background: rgba(184,212,200,0.5); }
+.feature-body h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--berry);
+  margin-bottom: 10px;
+}
+.feature-body p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.85;
+}
+
+/* ── TEAM ──────────────────────────────────────── */
+#team {
+  background: var(--light);
+  padding: 96px 80px;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.team-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--cream-d);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--berry);
+}
+.team-card:nth-child(2)::before { background: var(--sage); }
+.team-card:nth-child(3)::before { background: var(--warm); }
+.team-card:nth-child(4)::before { background: var(--rose); }
+.team-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+}
+.team-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--cream-d);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 16px;
+}
+.team-role {
+  font-size: 0.72rem;
+  background: var(--cream-d);
+  color: var(--berry);
+  padding: 4px 12px;
+  border-radius: 40px;
+  margin-bottom: 12px;
+  display: inline-block;
+  letter-spacing: 0.05em;
+}
+.team-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.team-desc {
+  font-size: 0.8rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+.team-years {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+/* ── SERVICES ──────────────────────────────────── */
+#services {
+  background: var(--cream);
+  padding: 96px 80px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.service-card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(109,46,70,0.08);
+  transition: all 0.3s;
+}
+.service-card:hover {
+  box-shadow: 0 16px 48px rgba(109,46,70,0.12);
+  transform: translateY(-6px);
+}
+.service-card.featured {
+  background: var(--berry);
+  border-color: var(--berry);
+}
+.service-header {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--cream-d);
+}
+.service-card.featured .service-header {
+  border-bottom-color: rgba(255,255,255,0.15);
+}
+.service-tag {
+  font-size: 0.7rem;
+  background: var(--cream-d);
+  color: var(--berry);
+  padding: 4px 12px;
+  border-radius: 40px;
+  display: inline-block;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+.service-card.featured .service-tag {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.service-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.service-card.featured .service-name { color: #fff; }
+.service-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--berry);
+  font-family: 'Cormorant Garamond', serif;
+}
+.service-card.featured .service-price { color: var(--sage-l); }
+.service-price span {
+  font-size: 0.85rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  color: var(--mid);
+  margin-left: 4px;
+}
+.service-card.featured .service-price span { color: rgba(255,255,255,0.7); }
+.service-body { padding: 20px 28px 28px; }
+.service-features { list-style: none; }
+.service-features li {
+  font-size: 0.85rem;
+  color: var(--mid);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--cream-d);
+  display: flex; gap: 10px; align-items: flex-start;
+  line-height: 1.6;
+}
+.service-card.featured .service-features li {
+  color: rgba(255,255,255,0.82);
+  border-bottom-color: rgba(255,255,255,0.12);
+}
+.service-features li:last-child { border-bottom: none; }
+.service-features li::before {
+  content: '✓';
+  color: var(--sage);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.service-card.featured .service-features li::before { color: var(--sage-l); }
+.recommend-badge {
+  background: var(--warm);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 40px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ── FLOW ──────────────────────────────────────── */
+#flow {
+  background: var(--light);
+  padding: 96px 80px;
+}
+.flow-steps {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  left: 28px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--berry), var(--sage));
+}
+.flow-step {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  position: relative;
+}
+.step-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(109,46,70,0.3);
+}
+.flow-step:nth-child(3) .step-num { background: var(--sage-d); }
+.flow-step:nth-child(5) .step-num { background: var(--warm); }
+.step-content {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  flex: 1;
+  border: 1px solid var(--cream-d);
+  margin-top: 4px;
+}
+.step-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--berry);
+  margin-bottom: 8px;
+}
+.step-content p {
+  font-size: 0.85rem;
+  color: var(--mid);
+  line-height: 1.8;
+}
+.step-tag {
+  display: inline-block;
+  background: var(--cream-d);
+  color: var(--mid);
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 40px;
+  margin-top: 8px;
+}
+
+/* ── CTA ───────────────────────────────────────── */
+#cta {
+  background: linear-gradient(135deg, var(--berry) 0%, #4A1A2E 100%);
+  padding: 96px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(132,181,159,0.12);
+}
+#cta::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(162,103,105,0.15);
+}
+.cta-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--sage-l);
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+.cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.cta-title strong { font-weight: 700; }
+.cta-sub {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.9;
+  margin-bottom: 48px;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+}
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; position: relative; z-index: 2; }
+.btn-white {
+  background: #fff;
+  color: var(--berry);
+  padding: 18px 44px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.btn-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.3);
+}
+.btn-outline-white {
+  border: 2px solid rgba(255,255,255,0.5);
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+}
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.8);
+  transform: translateY(-2px);
+}
+.cta-note {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  position: relative; z-index: 2;
+}
+
+/* ── FAQ ───────────────────────────────────────── */
+#faq {
+  background: var(--cream);
+  padding: 80px 80px;
+}
+.faq-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--cream-d);
+  overflow: hidden;
+}
+.faq-q {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--dark);
+  gap: 16px;
+}
+.faq-q::before {
+  content: 'Q.';
+  color: var(--berry);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.faq-icon {
+  color: var(--rose);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+.faq-a p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.85;
+  border-top: 1px solid var(--cream-d);
+  padding-top: 16px;
+}
+.faq-a p::before { content: 'A. '; color: var(--sage-d); font-weight: 700; }
+
+/* ── FOOTER ────────────────────────────────────── */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.6);
+  padding: 48px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 700;
+}
+.footer-logo small {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+  margin-top: 4px;
+}
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 0.75rem; }
+
+/* ── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollAnim {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 300px; }
+  .hero-left { padding: 60px 32px; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .features-grid, .services-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #pain, #solution, #features, #team, #services, #flow, #cta, #faq { padding: 60px 24px; }
+  footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+  .solution-flow { flex-direction: column; gap: 16px; }
+  .flow-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    LIFE REHAB STUDIO
+    <span>by Re:Body Works</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#pain">こんなお悩みに</a></li>
+    <li><a href="#features">私たちの強み</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#team">チーム紹介</a></li>
+    <li><a href="#flow">ご利用の流れ</a></li>
+    <li><a href="#cta" class="nav-cta">無料相談はこちら</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">理学療法士・作業療法士・介護福祉士・ITエンジニアチーム</p>
+    <h1 class="hero-title">
+      <strong>からだと、もっと<br>仲良く。</strong>
+      専門家が<em>ていねいに</em><br>寄り添うリハビリ。
+    </h1>
+    <p class="hero-sub">
+      「年だから仕方ない」と諦めていませんか？<br>
+      国家資格を持つPT・OTが、あなたの日常に<br>
+      寄り添い、動きやすいからだを一緒につくります。
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">無料相談を申し込む</a>
+      <a href="#services" class="btn-secondary">サービスを見る</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-circle">
+        LIFE<br>REHAB<br>STUDIO<br>
+        <span style="font-size:0.65rem;opacity:0.7;margin-top:4px;display:block;">by Re:Body Works</span>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">対面 &amp; オンライン</span>
+        <span class="hero-tag">50〜70代女性に特化</span>
+        <span class="hero-tag">LINE相談対応</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── PAIN ── -->
+<section id="pain">
+  <p class="pain-eyebrow">For You</p>
+  <h2 class="pain-title">
+    こんなお悩み、<strong>ひとりで<br>抱えていませんか？</strong>
+  </h2>
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="pain-icon">🦵</div>
+      <p><strong>膝・腰が痛い</strong>「年だから仕方ない」と諦めているけど、本当はもっと動きたい。</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">😰</div>
+      <p><strong>転倒が怖い</strong>階段や段差が不安。家族に心配をかけたくないから、黙っている。</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">😓</div>
+      <p><strong>体力が落ちた</strong>以前より疲れやすくなった。何から始めればいいかわからない。</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">💭</div>
+      <p><strong>病院に行くほどでもない</strong>でも、誰かに相談したい。気軽に聞ける場所がない。</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🏠</div>
+      <p><strong>遠くに通えない</strong>近くに専門家がいない。外出が難しく、諦めていた。</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🤝</div>
+      <p><strong>親身に話を聞いてほしい</strong>病院では時間が少ない。じっくり話せる場所が欲しい。</p>
+    </div>
+  </div>
+  <div class="pain-message reveal">
+    <p>そのお悩み、<strong>私たちにお任せください。</strong><br>
+    国家資格を持つ専門家が、病院では時間が取れない<br>
+    「あなたらしい動き方」を一緒に見つけます。</p>
+  </div>
+</section>
+
+<!-- ── SOLUTION ── -->
+<section id="solution">
+  <p class="section-eyebrow">Our Approach</p>
+  <h2 class="section-title"><strong>3つのステップ</strong>で<br>からだを変えていく</h2>
+  <p class="section-sub">初回の無料相談から、じっくりと関係を築きながら進めます。<br>焦らず、あなたのペースで大丈夫です。</p>
+  <div class="solution-flow">
+    <div class="flow-item reveal">
+      <div class="flow-num">1</div>
+      <div class="flow-icon">💬</div>
+      <div class="flow-label">無料相談（30分）</div>
+      <div class="flow-desc">お悩みをじっくり聞きます。Zoomでも対面でも。</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item reveal">
+      <div class="flow-num">2</div>
+      <div class="flow-icon">📋</div>
+      <div class="flow-label">オーダーメイドプラン</div>
+      <div class="flow-desc">あなたの体の状態と目標に合わせてプランを設計。</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item reveal">
+      <div class="flow-num">3</div>
+      <div class="flow-icon">🌱</div>
+      <div class="flow-label">継続サポート</div>
+      <div class="flow-desc">定期セッション＋LINEでの日常サポートで継続的に。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <p class="section-eyebrow">Why Us</p>
+  <h2 class="section-title">私たちが選ばれる<br><strong>4つの理由</strong></h2>
+  <p class="section-sub">医療現場で10年以上積み上げてきた経験と、<br>ITを活用した新しいケアのかたちをお届けします。</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-badge">🏥</div>
+      <div class="feature-body">
+        <h3>国家資格保持者による専門ケア</h3>
+        <p>理学療法士・作業療法士・介護福祉士の国家資格保持者チーム。急性期から生活期・終末期まで幅広い臨床経験で、安全で根拠ある指導を提供します。</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-badge">💻</div>
+      <div class="feature-body">
+        <h3>医療 × IT の掛け合わせ</h3>
+        <p>臨床現場とITエンジニアリング両方の知見を持つメンバーが在籍。データ活用と現場施策を組み合わせた、他にはないアプローチが可能です。</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-badge">🌏</div>
+      <div class="feature-body">
+        <h3>対面＋オンラインのハイブリッド</h3>
+        <p>月1〜2回の対面セッションと、週1回のオンラインフォロー。お住まいの場所を問わず、継続しやすい仕組みを整えています。</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-badge">🔬</div>
+      <div class="feature-body">
+        <h3>最先端技術×多職種連携</h3>
+        <p>ボバース・PNFなど高度なリハビリ技術、3Dプリントによる自助具作成、栄養・防災・住環境など多角的な専門性の連携が私たちの最大の強みです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section id="team">
+  <p class="section-eyebrow">Our Team</p>
+  <h2 class="section-title"><strong>チームを紹介します</strong></h2>
+  <p class="section-sub">医療・介護・IT・生活支援のスペシャリストが集結。<br>「多職種連携」によるシナジーで、現場に即した解決策を提供します。</p>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">🧑‍💻</div>
+      <div class="team-role">医療 × IT / デスクワーカー視点の健康サポーター</div>
+      <div class="team-name">Member 01</div>
+      <div class="team-desc">臨床現場とデスクワーク（エンジニア）の両方を知る希少な人材。健康経営アドバイザーとして、データ活用と現場施策の架け橋となる。</div>
+      <div class="team-years">
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">理学療法士</span>
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">介護福祉士</span>
+        <span style="background:rgba(59,130,246,0.1);color:#3B82F6;padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">ITエンジニア</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">🫀</div>
+      <div class="team-role">フィジカル / ケアから予防まで支える実践派</div>
+      <div class="team-name">Member 02</div>
+      <div class="team-desc">急性期から生活期、終末期まで幅広いケア経験を持つ。スポーツ栄養や防災の知見も組み合わせ、多角的に「身体」をサポート。</div>
+      <div class="team-years">
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">理学療法士</span>
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">介護士</span>
+        <span style="background:rgba(34,197,94,0.12);color:#16A34A;padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">栄養・防災</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">🏠</div>
+      <div class="team-role">生活改善 / 環境・リハビリをつなぐ</div>
+      <div class="team-name">Member 03</div>
+      <div class="team-desc">循環器疾患や高次脳機能障害支援のスペシャリスト。住環境コーディネーターとして、生活空間の改善や教育支援にも強みを持つ。</div>
+      <div class="team-years">
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">作業療法士</span>
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">介護福祉士</span>
+        <span style="background:rgba(249,115,22,0.12);color:#EA580C;padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">住環境</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">🤸</div>
+      <div class="team-role">実践リハビリ / 動作・生活・学びの視点</div>
+      <div class="team-name">Member 04</div>
+      <div class="team-desc">ボバース、PNFなど高度なリハビリ技術を習得。フィットネスや3Dプリントによる自助具作成など、新しい技術も取り入れた課題解決を行う。</div>
+      <div class="team-years">
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">作業療法士</span>
+        <span style="background:var(--cream-d);color:var(--berry);padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">NESTA PET</span>
+        <span style="background:rgba(147,51,234,0.1);color:#7C3AED;padding:3px 10px;border-radius:20px;font-size:0.72rem;margin:2px;">技術指導</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--berry);border-radius:20px;padding:28px 40px;max-width:960px;margin:32px auto 0;display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:200px;">
+      <div style="font-size:0.72rem;color:var(--sage-l);letter-spacing:0.15em;margin-bottom:8px;">SYNERGY</div>
+      <div style="font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;">専門性のクロスオーバーによる価値創出</div>
+      <div style="font-size:0.82rem;color:rgba(255,255,255,0.7);">「医療現場のDeepな知見」×「IT・生活環境のWideな視点」</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:0.68rem;color:var(--sage-l);margin-bottom:4px;">Basis</div>
+        <div style="font-size:0.9rem;font-weight:700;color:#fff;">根拠と経験</div>
+      </div>
+      <div style="color:var(--sage-l);font-size:1.2rem;">×</div>
+      <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:0.68rem;color:var(--sage-l);margin-bottom:4px;">Output</div>
+        <div style="font-size:0.9rem;font-weight:700;color:#fff;">現場実装力</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <p class="section-eyebrow">Services & Pricing</p>
+  <h2 class="section-title"><strong>サービス・料金</strong></h2>
+  <p class="section-sub">まずはお試し体験から。続けることで、からだは必ず変わります。</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-header">
+        <div class="service-tag">BtoC / 個人向け</div>
+        <div class="service-name">お試し体験</div>
+        <div class="service-price">¥3,000<span>/ 初回60分</span></div>
+      </div>
+      <div class="service-body">
+        <ul class="service-features">
+          <li>体の状態・お悩みのヒアリング</li>
+          <li>簡単な動作チェック・アドバイス</li>
+          <li>今後のプランご提案</li>
+          <li>対面 or オンライン選択可</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card featured reveal">
+      <div class="service-header">
+        <div class="service-tag">BtoC / おすすめ <span class="recommend-badge">人気No.1</span></div>
+        <div class="service-name">月額ベーシックプラン</div>
+        <div class="service-price">¥20,000<span>/ 月</span></div>
+      </div>
+      <div class="service-body">
+        <ul class="service-features">
+          <li>月2回の対面セッション（各60分）</li>
+          <li>週1回のオンラインフォロー</li>
+          <li>LINEでの日常相談対応</li>
+          <li>ホームエクササイズ動画提供</li>
+          <li>月次振り返りレポート</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-header">
+        <div class="service-tag">Re:Body Works / 法人向け</div>
+        <div class="service-name">企業健康経営プラン</div>
+        <div class="service-price">¥60,000<span>〜 / 回</span></div>
+      </div>
+      <div class="service-body">
+        <ul class="service-features">
+          <li>オンライン健康セミナー（60〜90分）</li>
+          <li>腰痛・肩こり予防ワークショップ</li>
+          <li>月次顧問契約（継続支援）</li>
+          <li>健康経営優良法人 申請サポート</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLOW ── -->
+<section id="flow">
+  <p class="section-eyebrow">How to Start</p>
+  <h2 class="section-title"><strong>ご利用の流れ</strong></h2>
+  <p class="section-sub">申し込みから初回セッションまで、最短3日で始められます。</p>
+  <div class="flow-steps">
+    <div class="flow-step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>無料相談を申し込む</h3>
+        <p>LINEまたはお申し込みフォームから。お気軽にどうぞ。返信は24時間以内に行います。</p>
+        <span class="step-tag">所要時間：3分</span>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>無料オンライン相談（30分）</h3>
+        <p>Zoomにて、現在のお悩みや体の状態をじっくりお伺いします。セールスの電話は一切ありません。</p>
+        <span class="step-tag">完全無料・強引な勧誘なし</span>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>プランのご提案</h3>
+        <p>相談内容をもとに、あなたに合ったプランをご提案します。ご納得いただけるまで説明します。</p>
+        <span class="step-tag">費用・内容を丁寧に説明</span>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>初回セッション開始</h3>
+        <p>対面またはオンラインで、いよいよスタートです。ホームエクササイズの動画もお渡しします。</p>
+        <span class="step-tag">対面 or オンライン</span>
+      </div>
+    </div>
+    <div class="flow-step reveal">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>継続サポート</h3>
+        <p>セッションの合間はLINEでいつでも相談できます。小さな変化もいっしょに喜びます。</p>
+        <span class="step-tag">LINEサポート付き</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <p class="cta-eyebrow">Free Consultation</p>
+  <h2 class="cta-title">まずは、<strong>30分<br>話してみませんか？</strong></h2>
+  <p class="cta-sub">費用は一切かかりません。<br>「こんなこと相談してもいいの？」そんな小さなお悩みでも大歓迎です。</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-white">🌿 無料相談を申し込む</a>
+    <a href="#" class="btn-outline-white">📱 LINEで気軽に相談する</a>
+  </div>
+  <p class="cta-note">※ 24時間以内に返信します　｜　強引な勧誘は一切ありません</p>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <p class="section-eyebrow">FAQ</p>
+  <h2 class="section-title"><strong>よくあるご質問</strong></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">オンラインでも効果はありますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>はい、十分に効果があります。Zoomを使った動作確認と、ご自宅でできるエクササイズ指導を組み合わせることで、対面と遜色ない成果を出されている方が多くいらっしゃいます。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">どんな症状でも対応できますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>腰痛、膝痛、肩こり、転倒予防、体力低下など幅広く対応しています。ただし、医療行為ではなく「健康指導・運動指導」としての提供となります。持病がある方は事前にご相談ください。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">LINEでいつでも相談できますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>月額プランにご加入の方は、LINEでのテキスト相談が可能です。返信は基本的に翌営業日以内に行っています。「ちょっと聞きたい」程度の気軽なご相談も大歓迎です。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">途中でプランを変更・解約できますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>はい、月単位での変更・解約が可能です。縛りはありませんので、安心してお試しください。詳細はお申し込み時にご説明します。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">企業・法人での利用も可能ですか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>はい、対応しています。社員向け健康セミナー（オンライン対応）や月次顧問契約など、企業規模に合わせてご提案いたします。まずはお気軽にご相談ください。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    LIFE REHAB STUDIO
+    <small>Re:Body Works が運営する自費リハビリ・健康経営サービスブランド</small>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#pain">お悩み</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#team">チーム</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta">お問い合わせ</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Re:Body Works. All rights reserved.</p>
+</footer>
+
+<script>
+// ── Scroll reveal ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── FAQ accordion ──
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── Nav scroll effect ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.boxShadow = window.scrollY > 40
+    ? '0 2px 20px rgba(0,0,0,0.1)'
+    : 'none';
+});
+</script>
+</body>
+</html>
